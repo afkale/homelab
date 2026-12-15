@@ -1,0 +1,52 @@
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ${CONFIG_DIR:-/srv/config}/caddy/data:/data
+      - ${CONFIG_DIR:-/srv/config}/caddy/config:/config
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    networks:
+      - global
+
+  dockgraph:
+    image: dockgraph/dockgraph:latest
+    container_name: dockgraph
+    restart: unless-stopped
+    environment:
+      DG_PASSWORD_FILE: /run/secrets/dg_password
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    secrets:
+      - dg_password
+    labels:
+      dockgraph.self: "true"
+    networks:
+      - global
+
+configs:
+  caddyfile:
+    content: |
+      portainer.${DOMAIN:-homelab.lan} {
+        tls internal
+        reverse_proxy portainer:9000
+      }
+
+      dockgraph.${DOMAIN:-homelab.lan} {
+        tls internal
+        reverse_proxy dockgraph:7800
+      }
+
+secrets:
+  dg_password:
+    file: ${CONFIG_DIR:-/srv/config}/dockgraph/password
+
+networks:
+  global:
+    external: true
