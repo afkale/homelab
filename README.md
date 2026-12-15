@@ -63,12 +63,6 @@ Para que los contenedores arranquen con el equipo, habilita el servicio de Docke
 sudo systemctl enable --now docker
 ```
 
-### 3. Crear los directorios de configuración
-
-```sh
-sudo mkdir -p /srv/config/portainer/data
-```
-
 ## Servicios
 
 - **portainer**: Portainer CE para gestionar Docker desde el navegador.
@@ -81,10 +75,8 @@ sudo mkdir -p /srv/config/portainer/data
 
 ## Volúmenes
 
-La configuración vive en el servidor, en `/srv/config/`, y no en este repositorio.
-
 - `/var/run/docker.sock` → Portainer, para gestionar el daemon de Docker local.
-- `/srv/config/portainer/data` → datos de Portainer (`/data` dentro del contenedor).
+- `portainer_data` (volumen Docker) → datos de Portainer (`/data` dentro del contenedor).
 
 ## Uso
 
@@ -110,5 +102,4 @@ El `Makefile` reproduce algunos pasos de la instalación:
 
 - `sudo make docker-install`: configura el repositorio de Docker e instala los paquetes.
 - `sudo make docker-verify`: ejecuta `hello-world` y comprueba Docker Compose.
-- `sudo make dirs`: crea `/srv/config/portainer/data`.
 - `make up` y `make down`: arrancan y paran los servicios.

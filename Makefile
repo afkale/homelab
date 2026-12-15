@@ -2,7 +2,7 @@ SHELL := /bin/bash
 .SHELLFLAGS := -ec
 .ONESHELL:
 .DEFAULT_GOAL := up
-.PHONY: docker-install docker-verify dirs up down check-root
+.PHONY: docker-install docker-verify up down check-root
 
 check-root:
 	@if [ "$$(id -u)" -ne 0 ]; then echo "Ejecuta con sudo: sudo make $(MAKECMDGOALS)"; exit 1; fi
@@ -29,9 +29,6 @@ docker-install: check-root
 docker-verify: check-root
 	docker run --rm hello-world
 	docker compose version
-
-dirs: check-root
-	mkdir -p /srv/config/portainer/data
 
 up:
 	docker compose up -d

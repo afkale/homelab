@@ -9,9 +9,12 @@ services:
       - "9443:9443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /srv/config/portainer/data:/data
+      - portainer_data:/data
     networks:
       - global
+
+volumes:
+  portainer_data:
 
 networks:
   global:
