@@ -3,8 +3,10 @@
 Stack de sistema con dos servicios, ambos accesibles a través de Caddy:
 
 - **caddy**: proxy inverso con TLS interno. Su Caddyfile está dentro de `compose.yml`
-  (`configs: content:`), así que se edita desde Portainer.
-- **dockgraph**: visualizador de la infraestructura Docker. No publica puertos.
+  (`configs: content:`), así que se edita desde Portainer. Sus datos van en volúmenes
+  de Docker (`caddy_data` y `caddy_config`).
+- **dockgraph**: visualizador de la infraestructura Docker. No publica puertos. Su
+  contraseña se pasa como variable `DG_PASSWORD`.
 
 Hosts:
 
@@ -20,32 +22,25 @@ Hosts:
   docker compose up -d
   ```
 
-## Preparación
-
-Crea los directorios y la contraseña de Dockgraph en el servidor:
-
-```sh
-sudo mkdir -p /srv/config/caddy/data /srv/config/caddy/config /srv/config/dockgraph
-printf '%s' 'tu-contraseña' | sudo tee /srv/config/dockgraph/password > /dev/null
-sudo chmod 600 /srv/config/dockgraph/password
-```
-
 ## Importar en Portainer
 
 1. Ve a **Stacks** → **Add stack**, con el nombre `system`.
 2. Selecciona **Web editor** y pega el contenido de `compose.yml`.
-3. En **Environment variables**, añade las variables de `.env.example`
-   (`DOMAIN` y `CONFIG_DIR`).
+3. En **Environment variables**, añade las variables de `.env.example`:
+   - `DOMAIN`: dominio local (por defecto `homelab.lan`).
+   - `DG_PASSWORD`: contraseña de Dockgraph. Es obligatoria.
 4. Pulsa **Deploy the stack**.
 
-Para cambiar el Caddyfile, edita el stack en Portainer y redespliega. Compose recrea
-el contenedor de Caddy con la nueva configuración.
+Para cambiar el Caddyfile o la contraseña, edita el stack en Portainer y redespliega.
 
 ## Confianza TLS
 
-Caddy usa una CA interna (`tls internal`). Para que el navegador no avise, importa el
-certificado raíz de Caddy en tu equipo. Está dentro del contenedor, en
-`/data/caddy/pki/authorities/local/root.crt`.
+Caddy usa una CA interna (`tls internal`). Para que el navegador no avise, importa su
+certificado raíz en tu equipo. Puedes copiarlo desde el contenedor:
+
+```sh
+docker cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
+```
 
 ## Puertos
 

@@ -7,8 +7,8 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ${CONFIG_DIR:-/srv/config}/caddy/data:/data
-      - ${CONFIG_DIR:-/srv/config}/caddy/config:/config
+      - caddy_data:/data
+      - caddy_config:/config
     configs:
       - source: caddyfile
         target: /etc/caddy/Caddyfile
@@ -20,11 +20,9 @@ services:
     container_name: dockgraph
     restart: unless-stopped
     environment:
-      DG_PASSWORD_FILE: /run/secrets/dg_password
+      DG_PASSWORD: ${DG_PASSWORD:?define DG_PASSWORD en las variables del stack}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    secrets:
-      - dg_password
     labels:
       dockgraph.self: "true"
     networks:
@@ -43,9 +41,9 @@ configs:
         reverse_proxy dockgraph:7800
       }
 
-secrets:
-  dg_password:
-    file: ${CONFIG_DIR:-/srv/config}/dockgraph/password
+volumes:
+  caddy_data:
+  caddy_config:
 
 networks:
   global:
