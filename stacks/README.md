@@ -12,6 +12,8 @@ Plantillas de stacks de Docker Compose para desplegar desde Portainer.
 - Los datos de los contenedores van en volúmenes de Docker. Los secretos van en las
   variables de entorno del stack, no en ficheros del servidor.
 
+Para añadir un stack o un servicio nuevo, sigue [ADDING.md](ADDING.md).
+
 ## Stacks disponibles
 
 - [`system`](system/README.md): Caddy como proxy y Dockgraph para visualizar la infraestructura.
