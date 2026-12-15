@@ -15,7 +15,7 @@ Plantillas de stacks de Docker Compose para desplegar desde Portainer.
 ## Stacks disponibles
 
 - [`system`](system/README.md): Caddy como proxy y Dockgraph para visualizar la infraestructura.
-- [`media`](media/README.md): Prowlarr, Sonarr, Radarr, qBittorrent, Jellyfin y Seerr, sin VPN.
+- [`media`](media/README.md): Prowlarr, Sonarr, Radarr, qBittorrent, Jellyfin, Seerr y Filebrowser, sin VPN.
 
 ## Importar en Portainer
 

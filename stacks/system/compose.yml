@@ -71,6 +71,11 @@ configs:
         reverse_proxy seerr:5055
       }
 
+      files.${DOMAIN:-homelab.lan} {
+        tls internal
+        reverse_proxy filebrowser:80
+      }
+
 volumes:
   caddy_data:
   caddy_config:

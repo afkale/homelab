@@ -13,7 +13,7 @@ Hosts:
 - `https://portainer.homelab.lan`
 - `https://dockgraph.homelab.lan`
 - Los servicios del stack `media` (`prowlarr`, `sonarr`, `radarr`, `qbittorrent`,
-  `jellyfin` y `seerr`, en `*.homelab.lan`). Caddy los enruta aquí, así que hay que
+  `jellyfin`, `seerr` y `files`, en `*.homelab.lan`). Caddy los enruta aquí, así que hay que
   redesplegar `system` cuando se añadan.
 
 ## Requisitos
