@@ -22,8 +22,8 @@ services:
       TZ: ${TZ:-Europe/Madrid}
     volumes:
       - sonarr_config:/config
-      - ${MEDIA_PATH:-/mnt/storage}/downloads:/downloads
-      - ${MEDIA_PATH:-/mnt/storage}:/data/media
+      - ${MEDIA_PATH:-/srv/storage/media}/downloads:/downloads
+      - ${MEDIA_PATH:-/srv/storage/media}:/data/media
     networks:
       - global
 
@@ -37,8 +37,8 @@ services:
       TZ: ${TZ:-Europe/Madrid}
     volumes:
       - radarr_config:/config
-      - ${MEDIA_PATH:-/mnt/storage}/downloads:/downloads
-      - ${MEDIA_PATH:-/mnt/storage}:/data/media
+      - ${MEDIA_PATH:-/srv/storage/media}/downloads:/downloads
+      - ${MEDIA_PATH:-/srv/storage/media}:/data/media
     networks:
       - global
 
@@ -56,7 +56,7 @@ services:
       - "6881:6881/udp"
     volumes:
       - qbittorrent_config:/config
-      - ${MEDIA_PATH:-/mnt/storage}/downloads:/downloads
+      - ${MEDIA_PATH:-/srv/storage/media}/downloads:/downloads
     networks:
       - global
 
@@ -72,7 +72,7 @@ services:
       - jellyfin_config:/config
       - jellyfin_cache:/cache
       - jellyfin_transcodes:/transcodes
-      - ${MEDIA_PATH:-/mnt/storage}:/data/media
+      - ${MEDIA_PATH:-/srv/storage/media}:/data/media
     networks:
       - global
 
@@ -90,7 +90,23 @@ services:
     networks:
       - global
 
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      TZ: ${TZ:-Europe/Madrid}
+    volumes:
+      - ${MEDIA_PATH:-/srv/storage/media}:/srv
+      - filebrowser_database:/database
+      - filebrowser_config:/config
+    networks:
+      - global
+
 volumes:
+  filebrowser_database:
+  filebrowser_config:
   prowlarr_config:
   sonarr_config:
   radarr_config:
