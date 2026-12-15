@@ -15,4 +15,5 @@ services:
 
 networks:
   global:
+    name: global
     driver: bridge
