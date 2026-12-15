@@ -16,23 +16,10 @@ media-dirs: check-root
 	chown -R $(PUID):$(PGID) $(MEDIA_PATH)
 
 docker-install: check-root
-	# Repositorio apt oficial de Docker (https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
-	apt update
-	apt install -y ca-certificates curl
-	install -m 0755 -d /etc/apt/keyrings
-	curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-	chmod a+r /etc/apt/keyrings/docker.asc
-	tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
-	Types: deb
-	URIs: https://download.docker.com/linux/ubuntu
-	Suites: $$(. /etc/os-release && echo "$${UBUNTU_CODENAME:-$$VERSION_CODENAME}")
-	Components: stable
-	Architectures: $$(dpkg --print-architecture)
-	Signed-By: /etc/apt/keyrings/docker.asc
-	EOF
-	apt update
-	apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-	systemctl enable --now docker
+	# Script oficial (https://docs.docker.com/engine/install/ubuntu/): descarga e instalación
+	curl -fsSL https://get.docker.com -o $${TMPDIR:-/tmp}/get-docker.sh
+	sh $${TMPDIR:-/tmp}/get-docker.sh
+	rm -f $${TMPDIR:-/tmp}/get-docker.sh
 
 docker-verify: check-root
 	docker run --rm hello-world
