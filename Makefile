@@ -2,10 +2,18 @@ SHELL := /bin/bash
 .SHELLFLAGS := -ec
 .ONESHELL:
 .DEFAULT_GOAL := up
-.PHONY: docker-install docker-verify up down check-root
+.PHONY: docker-install docker-verify media-dirs up down check-root
+
+MEDIA_PATH ?= /srv/storage/media
+PUID ?= 1000
+PGID ?= 1000
 
 check-root:
 	@if [ "$$(id -u)" -ne 0 ]; then echo "Ejecuta con sudo: sudo make $(MAKECMDGOALS)"; exit 1; fi
+
+media-dirs: check-root
+	mkdir -p $(MEDIA_PATH)/downloads
+	chown -R $(PUID):$(PGID) $(MEDIA_PATH)
 
 docker-install: check-root
 	# Repositorio apt oficial de Docker (https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
