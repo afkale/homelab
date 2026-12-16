@@ -28,6 +28,19 @@ services:
     networks:
       - global
 
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    volumes:
+      - adguard_conf:/opt/adguardhome/conf
+      - adguard_work:/opt/adguardhome/work
+    networks:
+      - global
+
 configs:
   caddyfile:
     content: |
@@ -39,6 +52,11 @@ configs:
       dockgraph.${DOMAIN:-homelab.lan} {
         tls internal
         reverse_proxy dockgraph:7800
+      }
+
+      adguard.${DOMAIN:-homelab.lan} {
+        tls internal
+        reverse_proxy adguard:3000
       }
 
       prowlarr.${DOMAIN:-homelab.lan} {
@@ -79,6 +97,8 @@ configs:
 volumes:
   caddy_data:
   caddy_config:
+  adguard_conf:
+  adguard_work:
 
 networks:
   global:

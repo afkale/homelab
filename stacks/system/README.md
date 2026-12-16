@@ -1,20 +1,38 @@
 # Stack: system
 
-Stack de sistema con dos servicios, ambos accesibles a través de Caddy:
+Stack de sistema con tres servicios, accesibles a través de Caddy:
 
 - **caddy**: proxy inverso con TLS interno. Su Caddyfile está dentro de `compose.yml`
   (`configs: content:`), así que se edita desde Portainer. Sus datos van en volúmenes
   de Docker (`caddy_data` y `caddy_config`).
 - **dockgraph**: visualizador de la infraestructura Docker. No publica puertos. Su
   contraseña se pasa como variable `DG_PASSWORD`.
+- **adguard**: AdGuard Home, servidor DNS con bloqueo de anuncios. Publica el puerto
+  `53` (TCP y UDP) en el host para que los clientes de la LAN lo usen como DNS; la
+  interfaz web no publica puertos y va detrás de Caddy. Sus datos van en volúmenes
+  de Docker (`adguard_conf` y `adguard_work`).
 
 Hosts:
 
 - `https://portainer.homelab.lan`
 - `https://dockgraph.homelab.lan`
+- `https://adguard.homelab.lan`
 - Los servicios del stack `media` (`prowlarr`, `sonarr`, `radarr`, `qbittorrent`,
   `jellyfin`, `seerr` y `files`, en `*.homelab.lan`). Caddy los enruta aquí, así que hay que
   redesplegar `system` cuando se añadan.
+
+## AdGuard Home
+
+- El primer arranque lanza el asistente de configuración en el puerto interno `3000`,
+  que es exactamente a donde apunta Caddy: entra en `https://adguard.homelab.lan`
+  y completa el asistente (usuario y contraseña de AdGuard se crean ahí, no son
+  variables del stack).
+- En el asistente, deja la interfaz web escuchando en el puerto `3000` para que el
+  proxy siga funcionando sin cambios.
+- Apunta el DNS de los clientes de la LAN a la IP del servidor (puerto `53`).
+  Si el host usa `systemd-resolved`, libera el puerto `53` antes de desplegar.
+- No necesita `PUID`/`PGID` ni `MEDIA_PATH`: la imagen oficial no es de linuxserver
+  y no toca medios.
 
 ## Requisitos
 
@@ -48,5 +66,6 @@ docker cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
 ## Puertos
 
 - Caddy publica `80` y `443`.
+- AdGuard publica `53` (TCP y UDP) porque es un servidor DNS, acordado con el usuario.
 - Portainer conserva sus puertos publicados (`8000`, `9000`, `9443`) como vía de
   emergencia si Caddy falla.
