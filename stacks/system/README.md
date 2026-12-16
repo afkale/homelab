@@ -23,12 +23,14 @@ Hosts:
 
 ## AdGuard Home
 
-- El primer arranque lanza el asistente de configuración en el puerto interno `3000`,
-  que es exactamente a donde apunta Caddy: entra en `https://adguard.homelab.lan`
-  y completa el asistente (usuario y contraseña de AdGuard se crean ahí, no son
-  variables del stack).
-- En el asistente, deja la interfaz web escuchando en el puerto `3000` para que el
-  proxy siga funcionando sin cambios.
+- La interfaz web escucha en el puerto interno `80` (así viene en la configuración
+  de la imagen), y es a donde apunta Caddy: entra en `https://adguard.homelab.lan`.
+- Si se despliega con el volumen `adguard_conf` vacío, el asistente inicial escucha
+  en el `3000`: en `https://adguard.homelab.lan` no se verá nada hasta completarlo.
+  Accede al asistente por otro medio (por ejemplo `docker exec` o la IP del
+  contenedor) o publica el `3000` temporalmente, y deja la web en el puerto `80`
+  para que el proxy funcione sin cambios. El usuario y contraseña de AdGuard se
+  crean en el asistente, no son variables del stack.
 - Apunta el DNS de los clientes de la LAN a la IP del servidor (puerto `53`).
 - No necesita `PUID`/`PGID` ni `MEDIA_PATH`: la imagen oficial no es de linuxserver
   y no toca medios.

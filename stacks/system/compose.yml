@@ -56,7 +56,7 @@ configs:
 
       adguard.${DOMAIN:-homelab.lan} {
         tls internal
-        reverse_proxy adguard:3000
+        reverse_proxy adguard:80
       }
 
       prowlarr.${DOMAIN:-homelab.lan} {
