@@ -14,6 +14,12 @@ Hosts:
 
 - **SQLite**: elegido por simplicidad (un contenedor, sin BD aparte). HedgeDoc no lo
   recomienda para uso intensivo; si el uso crece, migrar a PostgreSQL.
+- **Permiso del volumen**: el fichero de la BD vive dentro de
+  `/hedgedoc/public/uploads` (volumen `hedgedoc_data`) porque el entrypoint de la
+  imagen ejecuta `chown` de ese directorio en cada arranque: el contenedor corre como
+  root y baja a uid 10000 con gosu. Un volumen montado en cualquier otra ruta (por
+  ejemplo `/data`) queda con dueño `root` y SQLite no puede abrir el fichero
+  (`SQLITE_CANTOPEN`).
 - **Detrás de Caddy con TLS interno**: `CMD_PROTOCOL_USESSL=true` para que genere
   enlaces HTTPS aunque el puerto interno sea HTTP. `CMD_HSTS_ENABLE` queda en `false`
   a propósito: así los dispositivos que no hayan importado el certificado raíz de

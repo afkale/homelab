@@ -4,8 +4,11 @@ services:
     container_name: hedgedoc
     restart: unless-stopped
     environment:
-      # SQLite sobre un volumen; HedgeDoc no lo recomienda para uso intensivo.
-      CMD_DB_URL: sqlite:///data/hedgedoc.sqlite
+      # SQLite dentro del volumen de uploads: el entrypoint de la imagen hace chown
+      # de /hedgedoc/public/uploads en cada arranque (corrían como root y bajan a
+      # uid 10000 con gosu), así que la BD queda escribible sin pasos manuales.
+      # HedgeDoc no recomienda SQLite para uso intensivo.
+      CMD_DB_URL: sqlite:///hedgedoc/public/uploads/hedgedoc.sqlite
       # El dominio que publica Caddy (sin protocolo ni puerto).
       CMD_DOMAIN: slides.${DOMAIN:-homelab.lan}
       # Detrás de Caddy con TLS interno: enlaces en HTTPS aunque el puerto interno sea HTTP.
@@ -17,7 +20,7 @@ services:
       CMD_URL_ADDPORT: "false"
       CMD_SESSION_SECRET: ${HEDGEDOC_SESSION_SECRET:?define HEDGEDOC_SESSION_SECRET en las variables del stack}
     volumes:
-      - hedgedoc_data:/data
+      - hedgedoc_data:/hedgedoc/public/uploads
     networks:
       - global
 
