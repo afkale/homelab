@@ -30,9 +30,13 @@ Hosts:
 - En el asistente, deja la interfaz web escuchando en el puerto `3000` para que el
   proxy siga funcionando sin cambios.
 - Apunta el DNS de los clientes de la LAN a la IP del servidor (puerto `53`).
-  Si el host usa `systemd-resolved`, libera el puerto `53` antes de desplegar.
 - No necesita `PUID`/`PGID` ni `MEDIA_PATH`: la imagen oficial no es de linuxserver
   y no toca medios.
+
+El puerto `53` se publica solo en la IP LAN (`HOMELAB_LOCAL_IP`), no en `0.0.0.0`:
+`systemd-resolved` mantiene su stub en `127.0.0.53:53`, que impediría publicar en
+todas las interfaces. Por eso esa variable es obligatoria y la IP del servidor debe
+ser fija. No hace falta tocar `systemd-resolved`.
 
 ## Requisitos
 
@@ -50,6 +54,7 @@ Hosts:
 3. En **Environment variables**, añade las variables de `.env.example`:
    - `DOMAIN`: dominio local (por defecto `homelab.lan`).
    - `DG_PASSWORD`: contraseña de Dockgraph. Es obligatoria.
+   - `HOMELAB_LOCAL_IP`: IP local fija del servidor, para el DNS de AdGuard. Es obligatoria.
 4. Pulsa **Deploy the stack**.
 
 Para cambiar el Caddyfile o la contraseña, edita el stack en Portainer y redespliega.
@@ -66,6 +71,7 @@ docker cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
 ## Puertos
 
 - Caddy publica `80` y `443`.
-- AdGuard publica `53` (TCP y UDP) porque es un servidor DNS, acordado con el usuario.
+- AdGuard publica `53` (TCP y UDP) solo en la IP LAN (`HOMELAB_LOCAL_IP`), porque es
+  un servidor DNS y publicar en `0.0.0.0` choca con el stub de `systemd-resolved`.
 - Portainer conserva sus puertos publicados (`8000`, `9000`, `9443`) como vía de
   emergencia si Caddy falla.
