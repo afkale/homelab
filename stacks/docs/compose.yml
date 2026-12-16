@@ -1,0 +1,29 @@
+services:
+  hedgedoc:
+    image: quay.io/hedgedoc/hedgedoc:latest
+    container_name: hedgedoc
+    restart: unless-stopped
+    environment:
+      # SQLite sobre un volumen; HedgeDoc no lo recomienda para uso intensivo.
+      CMD_DB_URL: sqlite:///data/hedgedoc.sqlite
+      # El dominio que publica Caddy (sin protocolo ni puerto).
+      CMD_DOMAIN: slides.${DOMAIN:-homelab.lan}
+      # Detrás de Caddy con TLS interno: enlaces en HTTPS aunque el puerto interno sea HTTP.
+      CMD_PROTOCOL_USESSL: "true"
+      # HSTS desactivado para que entren dispositivos sin la CA de Caddy importada
+      # (los móviles de la sala). Activarlo cuando todos confíen en el certificado raíz.
+      CMD_HSTS_ENABLE: "false"
+      # Caddy sirve en el 443 por defecto: no añadir puerto a los enlaces.
+      CMD_URL_ADDPORT: "false"
+      CMD_SESSION_SECRET: ${HEDGEDOC_SESSION_SECRET:?define HEDGEDOC_SESSION_SECRET en las variables del stack}
+    volumes:
+      - hedgedoc_data:/data
+    networks:
+      - global
+
+volumes:
+  hedgedoc_data:
+
+networks:
+  global:
+    external: true

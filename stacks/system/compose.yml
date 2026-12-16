@@ -59,6 +59,11 @@ configs:
         reverse_proxy adguard:80
       }
 
+      slides.${DOMAIN:-homelab.lan} {
+        tls internal
+        reverse_proxy hedgedoc:3000
+      }
+
       prowlarr.${DOMAIN:-homelab.lan} {
         tls internal
         reverse_proxy prowlarr:9696

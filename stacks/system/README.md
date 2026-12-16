@@ -18,8 +18,8 @@ Hosts:
 - `https://dockgraph.homelab.lan`
 - `https://adguard.homelab.lan`
 - Los servicios del stack `media` (`prowlarr`, `sonarr`, `radarr`, `qbittorrent`,
-  `jellyfin`, `seerr` y `files`, en `*.homelab.lan`). Caddy los enruta aquí, así que hay que
-  redesplegar `system` cuando se añadan.
+  `jellyfin`, `seerr` y `files`) y del stack `docs` (`slides`), en `*.homelab.lan`. Caddy los
+  enruta aquí, así que hay que redesplegar `system` cuando se añadan.
 
 ## AdGuard Home
 

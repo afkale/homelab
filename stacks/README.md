@@ -18,6 +18,7 @@ Para añadir un stack o un servicio nuevo, sigue [ADDING.md](ADDING.md).
 
 - [`system`](system/README.md): Caddy como proxy y Dockgraph para visualizar la infraestructura.
 - [`media`](media/README.md): Prowlarr, Sonarr, Radarr, qBittorrent, Jellyfin, Seerr y Filebrowser, sin VPN.
+- [`docs`](docs/README.md): HedgeDoc, notas Markdown colaborativas con modo presentación.
 
 ## Importar en Portainer
 
